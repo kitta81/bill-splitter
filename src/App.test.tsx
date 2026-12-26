@@ -1,0 +1,96 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+import { INPUTS_KEY } from './domain/storage';
+
+describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('保存済みの入力で1人あたり・集まる金額・余りを表示する', () => {
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { total: '10000', people: '3', unit: '100' } }),
+    );
+    render(<App />);
+    expect(screen.getByRole('heading', { name: '割り勘計算ツール' })).toBeInTheDocument();
+    const result = screen.getByLabelText('割り勘計算の結果');
+    expect(result).toHaveTextContent('3,400円');
+    expect(result).toHaveTextContent('10,200円');
+    expect(result).toHaveTextContent('200円');
+  });
+
+  it('初期値では10,000円を4人で割って1人2,500円になる', () => {
+    render(<App />);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('2,500円');
+  });
+
+  it('入力を変えると結果が更新され、入力が保存される', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const people = screen.getByLabelText('人数');
+    await user.clear(people);
+    await user.type(people, '3');
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('3,400円');
+    const saved = JSON.parse(localStorage.getItem(INPUTS_KEY) ?? '{}') as {
+      inputs: { people: string };
+    };
+    expect(saved.inputs.people).toBe('3');
+  });
+
+  it('端数処理単位を変えると切り上げ単位が変わる', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { total: '10000', people: '3', unit: '100' } }),
+    );
+    render(<App />);
+    await user.selectOptions(screen.getByLabelText('端数処理単位'), '1000');
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('4,000円');
+  });
+
+  it('合計金額が0ならエラーと — を表示する', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const total = screen.getByLabelText('合計金額（円）');
+    await user.clear(total);
+    await user.type(total, '0');
+    expect(screen.getByRole('alert')).toHaveTextContent('合計金額は1円以上');
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('—');
+  });
+
+  it('初期値に戻すボタンが働く', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { total: '9999', people: '7', unit: '500' } }),
+    );
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '初期値に戻す' }));
+    expect(screen.getByLabelText('合計金額（円）')).toHaveValue(10000);
+    expect(screen.getByLabelText('人数')).toHaveValue(4);
+    expect(screen.getByLabelText('端数処理単位')).toHaveValue('100');
+  });
+
+  it('結果をコピーすると全行がクリップボードへ入り成功表示になる', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...globalThis.navigator, clipboard: { writeText } });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /コピーボタン/ }));
+    expect(await screen.findByText('コピーしました')).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('1人あたり: 2,500円'));
+    vi.unstubAllGlobals();
+  });
+
+  it('クリップボードが使えない場合は失敗表示になる', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal('navigator', { ...globalThis.navigator, clipboard: undefined });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /コピーボタン/ }));
+    expect(await screen.findByText('コピーできませんでした')).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+});
