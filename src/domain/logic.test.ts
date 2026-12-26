@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { calcSplit, formatNumber, formatResultText, formatYen, parseAmount } from './logic';
+
+describe('parseAmount', () => {
+  it('非負の整数文字列を解析する', () => {
+    expect(parseAmount('0')).toBe(0);
+    expect(parseAmount(' 12345 ')).toBe(12345);
+  });
+
+  it('小数・負数・空・文字は null', () => {
+    expect(parseAmount('1.5')).toBeNull();
+    expect(parseAmount('-100')).toBeNull();
+    expect(parseAmount('')).toBeNull();
+    expect(parseAmount('abc')).toBeNull();
+    expect(parseAmount('1,000')).toBeNull();
+  });
+});
+
+describe('calcSplit', () => {
+  it('割り切れる場合は余り0', () => {
+    expect(calcSplit('10000', '4', '100')).toEqual({
+      total: 10000,
+      people: 4,
+      unit: 100,
+      perPerson: 2500,
+      collected: 10000,
+      surplus: 0,
+    });
+  });
+
+  it('1円単位では切り上げて余りが出る', () => {
+    const result = calcSplit('10000', '3', '1');
+    expect(result?.perPerson).toBe(3334);
+    expect(result?.collected).toBe(10002);
+    expect(result?.surplus).toBe(2);
+  });
+
+  it('100円単位で切り上げる', () => {
+    const result = calcSplit('10000', '3', '100');
+    expect(result?.perPerson).toBe(3400);
+    expect(result?.collected).toBe(10200);
+    expect(result?.surplus).toBe(200);
+  });
+
+  it('500円・1000円単位でも切り上げる', () => {
+    expect(calcSplit('10000', '3', '500')?.perPerson).toBe(3500);
+    expect(calcSplit('10000', '3', '1000')?.perPerson).toBe(4000);
+  });
+
+  it('1人なら合計を単位で切り上げた金額になる', () => {
+    const result = calcSplit('1234', '1', '100');
+    expect(result?.perPerson).toBe(1300);
+    expect(result?.surplus).toBe(66);
+  });
+
+  it('合計0・人数0は null', () => {
+    expect(calcSplit('0', '4', '100')).toBeNull();
+    expect(calcSplit('10000', '0', '100')).toBeNull();
+  });
+
+  it('不正な入力・選択肢外の単位は null', () => {
+    expect(calcSplit('', '4', '100')).toBeNull();
+    expect(calcSplit('10000', '', '100')).toBeNull();
+    expect(calcSplit('10000', '4', '7')).toBeNull();
+    expect(calcSplit('-100', '4', '100')).toBeNull();
+  });
+});
+
+describe('formatNumber / formatYen / formatResultText', () => {
+  it('3桁区切りと円表示', () => {
+    expect(formatNumber(1234567)).toBe('1,234,567');
+    expect(formatYen(2500)).toBe('2,500円');
+    expect(formatYen(0)).toBe('0円');
+  });
+
+  it('結果行をコピー用テキストにする', () => {
+    expect(
+      formatResultText([
+        { label: '1人あたり', value: '2,500円' },
+        { label: '余り', value: '0円' },
+      ]),
+    ).toBe('1人あたり: 2,500円\n余り: 0円');
+    expect(formatResultText([])).toBe('');
+  });
+});
