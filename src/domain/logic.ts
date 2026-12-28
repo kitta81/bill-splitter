@@ -50,6 +50,15 @@ export function calcSplit(total: string, people: string, unit: string): SplitRes
   };
 }
 
+/**
+ * 集まる金額が合計金額を超える割合（%、余り÷合計金額×100）。
+ * 合計0は 0（ゼロ除算しない）。表示用で、保存はしない。
+ */
+export function surplusRatioPercent(surplus: number, total: number): number {
+  if (total === 0) return 0;
+  return (surplus / total) * 100;
+}
+
 /** 数値を3桁区切りで整形する。 */
 export function formatNumber(value: number): string {
   return value.toLocaleString('ja-JP');

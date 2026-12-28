@@ -12,7 +12,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { calcSplit, formatYen } from './domain/logic';
+import { calcSplit, formatYen, surplusRatioPercent } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { PEOPLE_PRESETS, ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
 
@@ -116,6 +116,12 @@ export default function App() {
                     value: result ? formatYen(result.surplus) : '—',
                   },
                   {
+                    label: '合計金額を超える割合',
+                    value: result
+                      ? `${surplusRatioPercent(result.surplus, result.total).toFixed(1)}%`
+                      : '—',
+                  },
+                  {
                     label: '合計金額',
                     value: result ? formatYen(result.total) : '—',
                   },
@@ -126,7 +132,7 @@ export default function App() {
                 ]}
               />
               <Text c="dimmed" size="sm">
-                1人あたりは端数処理単位で切り上げます。余りは集まる金額から合計金額を引いた分です。
+                1人あたりは端数処理単位で切り上げます。余りは集まる金額から合計金額を引いた分で、超える割合は余りを合計金額で割ったものです。
               </Text>
             </Stack>
           </Card>
