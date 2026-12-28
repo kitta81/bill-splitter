@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calcSplit,
   divisiblePeopleCounts,
+  formatDivisiblePeople,
   formatNumber,
   formatResultText,
   formatYen,
@@ -113,5 +114,14 @@ describe('divisiblePeopleCounts', () => {
     expect(divisiblePeopleCounts(9997)).toEqual([]);
     expect(divisiblePeopleCounts(0)).toEqual([]);
     expect(divisiblePeopleCounts(-100)).toEqual([]);
+  });
+});
+
+describe('formatDivisiblePeople', () => {
+  it('人数の一覧を表示用に整形する', () => {
+    expect(formatDivisiblePeople([2, 4, 5])).toBe('2人、4人、5人');
+  });
+  it('空配列の場合は「なし」を返す', () => {
+    expect(formatDivisiblePeople([])).toBe('なし');
   });
 });
