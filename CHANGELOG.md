@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.3.0...bill-splitter-v0.4.0) (2026-12-28)
+
+
+### 新機能
+
+* 1人あたり金額の千円札換算を表示する ([#15](https://github.com/kitta81/bill-splitter/issues/15)) ([f2fbbaf](https://github.com/kitta81/bill-splitter/commit/f2fbbaf911de33cf38205fd6860687be8d72672f))
+* 割り切れる人数（2〜10人）を表示する ([#12](https://github.com/kitta81/bill-splitter/issues/12)) ([e4b625e](https://github.com/kitta81/bill-splitter/commit/e4b625e1c3effb0d6a0a430c48591877998607e7))
+
 ## [0.3.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.2.0...bill-splitter-v0.3.0) (2026-12-28)
 
 
