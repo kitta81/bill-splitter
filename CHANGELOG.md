@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.2.0...bill-splitter-v0.3.0) (2026-12-28)
+
+
+### 新機能
+
+* 人数プリセット（2／3／4／5人）ボタンを追加する ([#7](https://github.com/kitta81/bill-splitter/issues/7)) ([894755c](https://github.com/kitta81/bill-splitter/commit/894755c3278f5350c08efdf2bc163c0e0b144a41))
+* 集まる金額が合計金額を超える割合を表示する ([#10](https://github.com/kitta81/bill-splitter/issues/10)) ([9496dab](https://github.com/kitta81/bill-splitter/commit/9496dabd2d5cf47a0f044974bda9e24b4fa71538))
+
 ## [0.2.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.1.0...bill-splitter-v0.2.0) (2026-12-26)
 
 
