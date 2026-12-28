@@ -87,3 +87,8 @@ export function formatDivisiblePeople(peopleCounts: number[]): string {
   if (peopleCounts.length === 0) return 'なし';
   return peopleCounts.map((people) => `${people}人`).join('、');
 }
+
+/** 金額を千円札何枚分かに換算して整形する（末尾の不要な0は付けない）。 */
+export function formatThousandYenBills(amount: number): string {
+  return `${Number((amount / 1000).toFixed(3))}枚分`;
+}

@@ -12,7 +12,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { calcSplit, divisiblePeopleCounts, formatDivisiblePeople, formatYen, surplusRatioPercent } from './domain/logic';
+import { calcSplit, divisiblePeopleCounts, formatDivisiblePeople, formatThousandYenBills, formatYen, surplusRatioPercent } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { PEOPLE_PRESETS, ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
 
@@ -105,6 +105,10 @@ export default function App() {
                     label: '1人あたり',
                     value: result ? formatYen(result.perPerson) : '—',
                     emphasized: true,
+                  },
+                  {
+                    label: '1人あたり（千円札換算）',
+                    value: result ? formatThousandYenBills(result.perPerson) : '—',
                   },
                   {
                     label: '集まる金額',
