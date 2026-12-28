@@ -90,5 +90,6 @@ export function formatDivisiblePeople(peopleCounts: number[]): string {
 
 /** 金額を千円札何枚分かに換算して整形する（末尾の不要な0は付けない）。 */
 export function formatThousandYenBills(amount: number): string {
-  return `${Number((amount / 1000).toFixed(3))}枚分`;
+  const formatted = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 3 }).format(amount / 1000);
+  return `${formatted}枚分`;
 }

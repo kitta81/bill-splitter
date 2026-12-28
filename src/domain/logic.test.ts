@@ -133,5 +133,6 @@ describe('formatThousandYenBills', () => {
     expect(formatThousandYenBills(4000)).toBe('4枚分');
     expect(formatThousandYenBills(3334)).toBe('3.334枚分');
     expect(formatThousandYenBills(0)).toBe('0枚分');
+    expect(formatThousandYenBills(1234500)).toBe('1,234.5枚分');
   });
 });
