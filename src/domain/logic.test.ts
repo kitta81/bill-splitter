@@ -5,6 +5,7 @@ import {
   formatDivisiblePeople,
   formatNumber,
   formatResultText,
+  formatThousandYenBills,
   formatYen,
   parseAmount,
   surplusRatioPercent,
@@ -123,5 +124,15 @@ describe('formatDivisiblePeople', () => {
   });
   it('空配列の場合は「なし」を返す', () => {
     expect(formatDivisiblePeople([])).toBe('なし');
+  });
+});
+
+describe('formatThousandYenBills', () => {
+  it('千円札何枚分かを末尾の不要な0なしで返す', () => {
+    expect(formatThousandYenBills(2500)).toBe('2.5枚分');
+    expect(formatThousandYenBills(4000)).toBe('4枚分');
+    expect(formatThousandYenBills(3334)).toBe('3.334枚分');
+    expect(formatThousandYenBills(0)).toBe('0枚分');
+    expect(formatThousandYenBills(1234500)).toBe('1,234.5枚分');
   });
 });
