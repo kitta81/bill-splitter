@@ -22,6 +22,22 @@ describe('App', () => {
     expect(result).toHaveTextContent('200円');
   });
 
+  it('集まる金額が合計金額を超える割合を表示する', () => {
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { total: '10000', people: '3', unit: '100' } }),
+    );
+    render(<App />);
+    // 余り200円は合計10,000円の2.0%
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('合計金額を超える割合');
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('2.0%');
+  });
+
+  it('余りが0なら超える割合は0.0%と表示する', () => {
+    render(<App />);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('0.0%');
+  });
+
   it('初期値では10,000円を4人で割って1人2,500円になる', () => {
     render(<App />);
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('2,500円');
