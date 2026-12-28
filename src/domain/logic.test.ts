@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   calcSplit,
+  divisiblePeopleCounts,
   formatNumber,
   formatResultText,
   formatYen,
@@ -100,5 +101,17 @@ describe('surplusRatioPercent', () => {
   it('余り0は0%、合計0は0%（ゼロ除算しない）', () => {
     expect(surplusRatioPercent(0, 10000)).toBe(0);
     expect(surplusRatioPercent(100, 0)).toBe(0);
+  });
+});
+
+describe('divisiblePeopleCounts', () => {
+  it('2〜10人で合計を割り切れる人数を返す', () => {
+    expect(divisiblePeopleCounts(10000)).toEqual([2, 4, 5, 8, 10]);
+    expect(divisiblePeopleCounts(9)).toEqual([3, 9]);
+  });
+  it('該当なし・合計0以下は空配列', () => {
+    expect(divisiblePeopleCounts(9999)).toEqual([]);
+    expect(divisiblePeopleCounts(0)).toEqual([]);
+    expect(divisiblePeopleCounts(-100)).toEqual([]);
   });
 });

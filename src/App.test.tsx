@@ -33,6 +33,21 @@ describe('App', () => {
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('2.0%');
   });
 
+  it('割り切れる人数（2〜10人）を表示する', () => {
+    render(<App />);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('割り切れる人数（2〜10人）');
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('2人、4人、5人、8人、10人');
+  });
+
+  it('割り切れる人数がなければ「なし」と表示する', () => {
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { total: '9999', people: '3', unit: '100' } }),
+    );
+    render(<App />);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('割り切れる人数（2〜10人）なし');
+  });
+
   it('余りが0なら超える割合は0.0%と表示する', () => {
     render(<App />);
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('0.0%');
