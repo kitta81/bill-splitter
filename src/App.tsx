@@ -12,7 +12,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { calcSplit, formatYen, surplusRatioPercent } from './domain/logic';
+import { calcSplit, divisiblePeopleCounts, formatYen, surplusRatioPercent } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { PEOPLE_PRESETS, ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
 
@@ -119,6 +119,14 @@ export default function App() {
                     label: '合計金額を超える割合',
                     value: result
                       ? `${surplusRatioPercent(result.surplus, result.total).toFixed(1)}%`
+                      : '—',
+                  },
+                  {
+                    label: '割り切れる人数（2〜10人）',
+                    value: result
+                      ? divisiblePeopleCounts(result.total)
+                          .map((people) => `${people}人`)
+                          .join('、') || 'なし'
                       : '—',
                   },
                   {

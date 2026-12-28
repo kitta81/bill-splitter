@@ -110,7 +110,7 @@ describe('divisiblePeopleCounts', () => {
     expect(divisiblePeopleCounts(9)).toEqual([3, 9]);
   });
   it('該当なし・合計0以下は空配列', () => {
-    expect(divisiblePeopleCounts(9999)).toEqual([]);
+    expect(divisiblePeopleCounts(9997)).toEqual([]);
     expect(divisiblePeopleCounts(0)).toEqual([]);
     expect(divisiblePeopleCounts(-100)).toEqual([]);
   });

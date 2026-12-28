@@ -42,7 +42,7 @@ describe('App', () => {
   it('割り切れる人数がなければ「なし」と表示する', () => {
     localStorage.setItem(
       INPUTS_KEY,
-      JSON.stringify({ version: 1, inputs: { total: '9999', people: '3', unit: '100' } }),
+      JSON.stringify({ version: 1, inputs: { total: '9997', people: '3', unit: '100' } }),
     );
     render(<App />);
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('割り切れる人数（2〜10人）なし');
@@ -121,7 +121,7 @@ describe('App', () => {
     const user = userEvent.setup();
     localStorage.setItem(
       INPUTS_KEY,
-      JSON.stringify({ version: 1, inputs: { total: '9999', people: '7', unit: '500' } }),
+      JSON.stringify({ version: 1, inputs: { total: '9997', people: '7', unit: '500' } }),
     );
     render(<App />);
     await user.click(screen.getByRole('button', { name: '初期値に戻す' }));

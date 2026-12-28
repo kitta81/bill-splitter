@@ -73,3 +73,9 @@ export function formatYen(value: number): string {
 export function formatResultText(rows: { label: string; value: string }[]): string {
   return rows.map((row) => `${row.label}: ${row.value}`).join('\n');
 }
+
+/** 合計金額を2〜10人で割って余り0になる人数の一覧。合計0以下は空配列。 */
+export function divisiblePeopleCounts(total: number): number[] {
+  if (total <= 0) return [];
+  return Array.from({ length: 9 }, (_, i) => i + 2).filter((people) => total % people === 0);
+}
