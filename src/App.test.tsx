@@ -40,6 +40,31 @@ describe('App', () => {
     expect(saved.inputs.people).toBe('3');
   });
 
+  it('人数プリセット（2／3／4／5人）で切り替えられ、選択状態が分かる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    // 初期値4人では4人ボタンだけが選択状態
+    expect(screen.getByRole('button', { name: '4人' })).toHaveAttribute('aria-pressed', 'true');
+    for (const label of ['2人', '3人', '5人']) {
+      expect(screen.getByRole('button', { name: label })).toHaveAttribute('aria-pressed', 'false');
+    }
+    await user.click(screen.getByRole('button', { name: '3人' }));
+    expect(screen.getByLabelText('人数')).toHaveValue(3);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('3,400円');
+    expect(screen.getByRole('button', { name: '3人' })).toHaveAttribute('aria-pressed', 'true');
+    const saved = JSON.parse(localStorage.getItem(INPUTS_KEY) ?? '{}') as {
+      inputs: { people: string };
+    };
+    expect(saved.inputs.people).toBe('3');
+    // プリセット外の人数ではどれも選択状態にならない
+    const people = screen.getByLabelText('人数');
+    await user.clear(people);
+    await user.type(people, '7');
+    for (const label of ['2人', '3人', '4人', '5人']) {
+      expect(screen.getByRole('button', { name: label })).toHaveAttribute('aria-pressed', 'false');
+    }
+  });
+
   it('端数処理単位を変えると切り上げ単位が変わる', async () => {
     const user = userEvent.setup();
     localStorage.setItem(

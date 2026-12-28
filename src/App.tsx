@@ -14,7 +14,7 @@ import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
 import { calcSplit, formatYen } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
-import { ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
+import { PEOPLE_PRESETS, ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
 
 export default function App() {
   const [inputs, setInputs] = useState<CalcInputs>(() => loadInputs());
@@ -68,6 +68,19 @@ export default function App() {
                   value={inputs.people}
                   onChange={update('people')}
                 />
+              </Group>
+              <Group gap="xs" role="group" aria-label="人数プリセット">
+                {PEOPLE_PRESETS.map((preset) => (
+                  <Button
+                    key={preset}
+                    size="xs"
+                    variant={inputs.people === String(preset) ? 'filled' : 'default'}
+                    aria-pressed={inputs.people === String(preset)}
+                    onClick={() => setInputs((prev) => ({ ...prev, people: String(preset) }))}
+                  >
+                    {preset}人
+                  </Button>
+                ))}
               </Group>
               <NativeSelect
                 label="端数処理（1人あたりを切り上げる単位）"
