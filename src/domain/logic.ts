@@ -73,3 +73,17 @@ export function formatYen(value: number): string {
 export function formatResultText(rows: { label: string; value: string }[]): string {
   return rows.map((row) => `${row.label}: ${row.value}`).join('\n');
 }
+
+const DIVISIBLE_RANGE = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+/** 合計金額を2〜10人で割って余り0になる人数の一覧。合計0以下は空配列。 */
+export function divisiblePeopleCounts(total: number): number[] {
+  if (total <= 0) return [];
+  return DIVISIBLE_RANGE.filter((people) => total % people === 0);
+}
+
+/** 割り切れる人数の配列を表示用に整形する。空配列の場合は「なし」。 */
+export function formatDivisiblePeople(peopleCounts: number[]): string {
+  if (peopleCounts.length === 0) return 'なし';
+  return peopleCounts.map((people) => `${people}人`).join('、');
+}
