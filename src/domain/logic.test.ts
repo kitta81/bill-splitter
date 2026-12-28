@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { calcSplit, formatNumber, formatResultText, formatYen, parseAmount } from './logic';
+import {
+  calcSplit,
+  formatNumber,
+  formatResultText,
+  formatYen,
+  parseAmount,
+  surplusRatioPercent,
+} from './logic';
 
 describe('parseAmount', () => {
   it('非負の整数文字列を解析する', () => {
@@ -81,5 +88,17 @@ describe('formatNumber / formatYen / formatResultText', () => {
       ]),
     ).toBe('1人あたり: 2,500円\n余り: 0円');
     expect(formatResultText([])).toBe('');
+  });
+});
+
+describe('surplusRatioPercent', () => {
+  it('余りが合計金額に占める割合を%で返す', () => {
+    expect(surplusRatioPercent(200, 10000)).toBeCloseTo(2.0);
+    expect(surplusRatioPercent(66, 1234)).toBeCloseTo(5.348, 3);
+  });
+
+  it('余り0は0%、合計0は0%（ゼロ除算しない）', () => {
+    expect(surplusRatioPercent(0, 10000)).toBe(0);
+    expect(surplusRatioPercent(100, 0)).toBe(0);
   });
 });
