@@ -48,6 +48,13 @@ describe('App', () => {
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('割り切れる人数（2〜10人）なし');
   });
 
+  it('合計金額の万円換算を表示する', () => {
+    render(<App />);
+    expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent(
+      '合計金額（万円換算）1万円',
+    );
+  });
+
   it('1人あたりの千円札換算を表示する', () => {
     render(<App />);
     expect(screen.getByLabelText('割り勘計算の結果')).toHaveTextContent('1人あたり（千円札換算）2.5枚分');

@@ -3,6 +3,7 @@ import {
   calcSplit,
   divisiblePeopleCounts,
   formatDivisiblePeople,
+  formatManYen,
   formatNumber,
   formatResultText,
   formatThousandYenBills,
@@ -124,6 +125,16 @@ describe('formatDivisiblePeople', () => {
   });
   it('空配列の場合は「なし」を返す', () => {
     expect(formatDivisiblePeople([])).toBe('なし');
+  });
+});
+
+describe('formatManYen', () => {
+  it('合計金額を万円換算し末尾の不要な0なしで返す', () => {
+    expect(formatManYen(10000)).toBe('1万円');
+    expect(formatManYen(12345)).toBe('1.2345万円');
+    expect(formatManYen(2500)).toBe('0.25万円');
+    expect(formatManYen(0)).toBe('0万円');
+    expect(formatManYen(1234500)).toBe('123.45万円');
   });
 });
 
