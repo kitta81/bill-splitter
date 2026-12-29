@@ -88,6 +88,14 @@ export function formatDivisiblePeople(peopleCounts: number[]): string {
   return peopleCounts.map((people) => `${people}人`).join('、');
 }
 
+/** 金額を万円に換算して整形する（末尾の不要な0は付けない）。 */
+export function formatManYen(amount: number): string {
+  const formatted = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 4 }).format(
+    amount / 10000,
+  );
+  return `${formatted}万円`;
+}
+
 /** 金額を千円札何枚分かに換算して整形する（末尾の不要な0は付けない）。 */
 export function formatThousandYenBills(amount: number): string {
   const formatted = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 3 }).format(amount / 1000);
