@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.4.0...bill-splitter-v0.5.0) (2026-12-29)
+
+
+### 新機能
+
+* 合計金額の万円換算表示を追加する ([#17](https://github.com/kitta81/bill-splitter/issues/17)) ([0dd93bd](https://github.com/kitta81/bill-splitter/commit/0dd93bd303ed9a05d2b213ca5d0a8486d7de65f8))
+
 ## [0.4.0](https://github.com/kitta81/bill-splitter/compare/bill-splitter-v0.3.0...bill-splitter-v0.4.0) (2026-12-28)
 
 
