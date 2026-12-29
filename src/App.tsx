@@ -12,7 +12,15 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { calcSplit, divisiblePeopleCounts, formatDivisiblePeople, formatThousandYenBills, formatYen, surplusRatioPercent } from './domain/logic';
+import {
+  calcSplit,
+  divisiblePeopleCounts,
+  formatDivisiblePeople,
+  formatManYen,
+  formatThousandYenBills,
+  formatYen,
+  surplusRatioPercent,
+} from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { PEOPLE_PRESETS, ROUNDING_UNITS, defaultInputs, type CalcInputs } from './domain/types';
 
@@ -134,6 +142,10 @@ export default function App() {
                   {
                     label: '合計金額',
                     value: result ? formatYen(result.total) : '—',
+                  },
+                  {
+                    label: '合計金額（万円換算）',
+                    value: result ? formatManYen(result.total) : '—',
                   },
                   {
                     label: '人数',
